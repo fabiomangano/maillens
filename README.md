@@ -6,7 +6,7 @@ The project covers the complete machine learning workflow, from text preprocessi
 
 ---
 
-## 📌 Overview
+# 📌 Overview
 
 Email spam detection is a classic text classification problem.
 
@@ -14,7 +14,7 @@ This project explores how machine learning models can automatically distinguish 
 
 ---
 
-## 🚀 Features
+# 🚀 Features
 
 * 📧 Email classification (Spam / Ham)
 * 🧹 Text preprocessing and cleaning
@@ -25,7 +25,7 @@ This project explores how machine learning models can automatically distinguish 
 
 ---
 
-## 🧠 Machine Learning Pipeline
+# 🧠 Machine Learning Pipeline
 
 ```text
 Email Dataset
@@ -47,22 +47,9 @@ Prediction
       │
       ▼
 Evaluation
+
 ```
-
----
-
-## 🛠 Technologies
-
-* Python
-* Scikit-learn
-* Pandas
-* NumPy
-* Matplotlib
-* NLTK
-
----
-
-## 📊 Evaluation
+# 📊 Evaluation
 
 The model is evaluated using common classification metrics such as:
 
@@ -74,7 +61,7 @@ The model is evaluated using common classification metrics such as:
 
 ---
 
-## 🎯 Learning Objectives
+# 🎯 Learning Objectives
 
 This project was developed to explore:
 
