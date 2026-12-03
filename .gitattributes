@@ -1,16 +1,16 @@
 # Documentation
-doc/** linguist-documentation=true
+doc/** linguist-documentation
 
-# Training and testing datasets
-backend/data/** linguist-detectable=false
-test-dataset/** linguist-detectable=false
+# External datasets
+backend/data/** linguist-vendored
+test-dataset/** linguist-vendored
 
-# Generated machine learning models
-backend/model/** linguist-generated=true
+# Generated models
+backend/model/** linguist-generated
 
 # Application storage
-backend/storage/** linguist-detectable=false
+backend/storage/** -linguist-detectable
 
-# Roff documentation
-*.roff linguist-documentation=true
-*.man linguist-documentation=true
+# Roff files
+*.roff -linguist-detectable
+*.man -linguist-detectable
