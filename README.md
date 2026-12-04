@@ -1,4 +1,4 @@
-# Spamguard
+# Maillens
 
 A full-stack email security application that combines machine learning, natural language processing, technical analysis, behavioral profiling and large language models to detect spam and suspicious email content.
 
