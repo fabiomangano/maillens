@@ -1,4 +1,4 @@
-ì# MailLens
+# MailLens
 
 **An intelligent email analysis and risk assessment application powered by machine learning, NLP and large language models.**
 
