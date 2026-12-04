@@ -1,120 +1,113 @@
-# Maillens
+ì# MailLens
 
-A full-stack email security application that combines machine learning, natural language processing, technical analysis, behavioral profiling and large language models to detect spam and suspicious email content.
+**An intelligent email analysis and risk assessment application powered by machine learning, NLP and large language models.**
 
-The system implements a modular detection architecture with configurable scoring algorithms, multidimensional risk assessment and detailed analysis reports.
+MailLens combines multiple detection techniques to evaluate email legitimacy, identify suspicious content and generate detailed risk assessment reports.
+
+Originally developed as part of my **Master's thesis in Computer Science at the University of Catania**, the project explores a hybrid approach to email security through modular analysis, configurable scoring and AI-assisted classification.
 
 ## Overview
 
 Traditional spam detection systems rely primarily on content-based classification or predefined filtering rules.
 
-Email Spam Detector combines multiple analytical approaches to evaluate email legitimacy from different perspectives, including message structure, sender reputation, linguistic patterns and behavioral indicators.
+MailLens integrates multiple analytical perspectives into a unified detection pipeline:
 
-The application also integrates Large Language Models as an additional mechanism for contextual email analysis.
+- **Technical Analysis** — Email structure, authentication indicators and suspicious patterns.
+- **Natural Language Processing** — Text classification, semantic indicators and linguistic patterns.
+- **Behavioral Analysis** — Sender reputation and communication patterns.
+- **Large Language Models** — Contextual email analysis through configurable AI providers.
+
+The results are aggregated through a configurable scoring engine to produce a multidimensional risk assessment.
 
 ## Features
 
-- Email parsing and metadata extraction
-- Technical analysis of email headers and authentication indicators
-- Bayesian text classification
-- Natural Language Processing and TF-IDF feature extraction
-- Sentiment, toxicity and language analysis
-- Sender reputation and behavioral analysis
-- Multi-provider LLM integration
-- Configurable weighted scoring algorithms
-- Spam and ham classification
-- Multidimensional risk assessment
-- Detailed analysis reports and security recommendations
-- Interactive web interface
+- Structured email parsing and metadata extraction.
+- Hybrid rule-based and machine learning classification.
+- Technical analysis of email authentication indicators.
+- Bayesian classification and TF-IDF feature extraction.
+- Sentiment, toxicity and language analysis.
+- Sender reputation and behavioral profiling.
+- Multi-provider LLM integration.
+- Configurable scoring weights and classification thresholds.
+- Detailed risk assessment reports.
+- Interactive web interface and data visualization.
 
 ## Architecture
 
-The application follows a modular client-server architecture, separating the presentation layer from the email analysis and classification services.
+MailLens follows a **modular client-server architecture**, separating the presentation layer from email processing, detection modules and classification services.
 
-```text
-                    React Frontend
-                           │
-                       REST API
-                           │
-                    NestJS Backend
-                           │
-                     Email Parsing
-                           │
-          ┌────────────────┼────────────────┐
-          ▼                ▼                ▼
-      Technical           NLP           Behavioral
-       Analysis         Analysis         Analysis
-          │                │                │
-          └────────────────┼────────────────┘
-                           ▼
-                   Scoring Engine
-                           │
-                           ▼
-                    Risk Assessment
-                           │
-                           ▼
-                    Analysis Report
+```mermaid
+flowchart TD
+    A[React Frontend] --> B[REST API]
+    B --> C[NestJS Backend]
+    C --> D[Email Parsing]
+
+    D --> E[Technical Analysis]
+    D --> F[NLP Analysis]
+    D --> G[Behavioral Analysis]
+    D --> H[LLM Analysis]
+
+    E --> I[Scoring Engine]
+    F --> I
+    G --> I
+    H --> I
+
+    I --> J[Risk Assessment]
+    J --> K[Analysis Report]
 ```
-
-An additional LLM analysis module provides contextual classification through configurable AI providers.
 
 ## Detection Modules
 
 ### Email Parsing
 
-Processes email messages and extracts structured information for subsequent analysis.
+Extracts structured information from email messages for subsequent analysis.
 
-- Email headers
-- Sender and recipient information
-- Subject and message body
-- MIME structure
-- Attachments
-- HTML and plain-text content
+- Email headers and metadata.
+- Sender and recipient information.
+- Subject and message body.
+- MIME structure and attachments.
+- HTML and plain-text content.
 
 ### Technical Analysis
 
-Evaluates structural and technical characteristics associated with spam and suspicious emails.
+Evaluates structural and technical characteristics associated with suspicious emails.
 
-- SPF, DKIM and DMARC indicators
-- Email header analysis
-- Sender and domain characteristics
-- URL and attachment inspection
-- Tracking pixel detection
-- Content obfuscation indicators
-- Suspicious message structures
+- SPF, DKIM and DMARC indicators.
+- Email header analysis.
+- Sender and domain characteristics.
+- URL and attachment inspection.
+- Tracking pixel detection.
+- Content obfuscation indicators.
+- Suspicious message structures.
 
 ### Natural Language Processing
 
-Analyzes textual content using machine learning and NLP techniques.
+Analyzes email content using statistical classification and NLP techniques.
 
-- Text normalization and preprocessing
-- Tokenization
-- Stop-word removal
-- Stemming
-- TF-IDF feature extraction
-- Bayesian classification
-- Sentiment analysis
-- Keyword and topic extraction
-- Language detection
-- Toxicity analysis
+- Text normalization and preprocessing.
+- Tokenization, stop-word removal and stemming.
+- TF-IDF feature extraction.
+- Bayesian classification.
+- Sentiment and toxicity analysis.
+- Keyword and topic extraction.
+- Language detection.
 
 ### Behavioral Analysis
 
 Evaluates sender behavior and communication patterns over time.
 
-- Sender reputation
-- Email frequency
-- Sending burst detection
-- Content similarity
-- Temporal anomalies
-- Recipient distribution
-- Mass-mailing indicators
+- Sender reputation.
+- Email frequency and sending bursts.
+- Content similarity.
+- Temporal anomalies.
+- Recipient distribution.
+- Mass-mailing indicators.
 
 ### Large Language Models
 
-Provides contextual email analysis through configurable LLM providers.
+Provides contextual email analysis through configurable AI providers.
 
-| Provider | Integration |
+| Provider | Execution |
 |---|---|
 | OpenAI | Remote API |
 | Anthropic | Remote API |
@@ -124,25 +117,55 @@ The module supports provider configuration, model selection, connectivity verifi
 
 ### Scoring Engine
 
-Aggregates the results of the technical, NLP and behavioral modules into a weighted classification score.
+Aggregates detection results into a weighted classification score.
 
 The scoring architecture supports configurable weights, thresholds, penalties and legitimacy indicators.
 
 The resulting assessment includes:
 
-- Spam or ham classification
-- Overall risk score
-- Individual module scores
-- Risk level
-- Analysis summary
-- Security recommendations
+- Spam or ham classification.
+- Overall risk score.
+- Individual module scores.
+- Risk level.
+- Analysis summary.
+- Security recommendations.
+
+## Engineering Decisions
+
+### Hybrid Detection Architecture
+
+Rather than relying on a single classification algorithm, MailLens combines **deterministic rules, statistical models, behavioral indicators and contextual AI analysis**.
+
+This approach allows email legitimacy to be evaluated from different perspectives and reduces dependence on a single detection technique.
+
+### Modular Analysis Pipeline
+
+Detection responsibilities are separated into dedicated modules, providing clear boundaries between email parsing, technical analysis, NLP, behavioral analysis and result aggregation.
+
+This separation supports independent development, maintenance and extension of the detection techniques.
+
+### Configurable Scoring
+
+Classification weights, thresholds and analysis parameters are externalized through JSON-based configuration.
+
+The detection strategy can therefore be adjusted without modifying the underlying classification algorithms.
+
+Individual module scores provide additional visibility into the factors contributing to the final classification.
+
+### Multi-provider AI Integration
+
+The LLM module supports both remote AI providers and locally executed models.
+
+This approach provides flexibility in model selection and deployment, including the possibility of local LLM analysis through Ollama.
 
 ## Technology Stack
 
-| Layer | Technologies |
+| Area | Technologies |
 |---|---|
-| Frontend | React, TypeScript, Vite |
-| UI | Mantine, Recharts |
+| Frontend | React, TypeScript |
+| Build Tooling | Vite |
+| UI Components | Mantine |
+| Data Visualization | Recharts |
 | Backend | Node.js, NestJS, TypeScript |
 | Machine Learning | Bayesian classification |
 | Natural Language Processing | Natural, TF-IDF |
@@ -154,7 +177,7 @@ The resulting assessment includes:
 ## Project Structure
 
 ```text
-spam-detector/
+maillens/
 ├── backend/
 │   ├── config/
 │   ├── data/
@@ -201,16 +224,10 @@ spam-detector/
 
 ### Installation
 
-Clone the repository:
-
 ```bash
-git clone https://github.com/fabiomangano/spam-detector.git
-cd spam-detector
-```
+git clone https://github.com/fabiomangano/maillens.git
+cd maillens
 
-Install the project dependencies:
-
-```bash
 npm ci
 npm ci --prefix backend
 npm ci --prefix frontend
@@ -224,8 +241,6 @@ Run the frontend and backend concurrently:
 npm start
 ```
 
-The application is available at:
-
 | Service | URL |
 |---|---|
 | Frontend | http://localhost:5173 |
@@ -233,21 +248,21 @@ The application is available at:
 
 ### Configuration
 
-The backend provides JSON-based configuration files located in:
+Backend configuration files are located in `backend/config/`.
 
-```text
-backend/config/
-```
+Configuration includes:
 
-Configuration includes analysis parameters, scoring weights, classification thresholds and LLM provider settings.
+- Detection module parameters.
+- Scoring weights and classification thresholds.
+- LLM provider and model settings.
 
 External LLM providers require valid API credentials. Local LLM analysis requires a running Ollama instance and a compatible model.
 
 Do not commit API keys or sensitive configuration values to the repository.
 
-## Testing
+## Testing and Quality
 
-The backend includes a Jest-based testing infrastructure with support for unit testing, end-to-end testing and code coverage.
+The backend includes a Jest-based testing infrastructure supporting unit testing, end-to-end testing and code coverage.
 
 ```bash
 cd backend
@@ -257,7 +272,7 @@ npm run test:e2e
 npm run test:cov
 ```
 
-The repository also includes a labeled email dataset for classification testing:
+The repository also includes a labeled email dataset for classification testing.
 
 ```text
 test-dataset/
@@ -267,15 +282,10 @@ test-dataset/
 
 ## Production Build
 
-Build the frontend:
+Build the frontend and backend:
 
 ```bash
 npm run build --prefix frontend
-```
-
-Build the backend:
-
-```bash
 npm run build --prefix backend
 ```
 
@@ -287,7 +297,7 @@ npm run start:prod --prefix backend
 
 The compiled frontend can be deployed through a static web server configured to communicate with the backend API.
 
-## Documentation
+## Technical Documentation
 
 Detailed technical documentation is available in the `doc/` directory.
 
@@ -304,14 +314,14 @@ Detailed technical documentation is available in the `doc/` directory.
 
 ## Limitations
 
-Spam detection is probabilistic and may produce false positives and false negatives. Classification results should be treated as risk indicators rather than definitive security guarantees.
+Email classification is probabilistic and may produce false positives and false negatives. Results should be interpreted as risk indicators rather than definitive security guarantees.
 
 External LLM analysis may transmit email content to third-party providers. Sensitive messages should be handled according to applicable privacy and security requirements.
 
 ## Author
 
-**Fabio Mangano**
+**Fabio Mangano — Frontend Technical Lead & Software Engineer**
 
 Developed as part of a Master's thesis in Computer Science at the University of Catania.
 
-[GitHub](https://github.com/fabiomangano)
+[GitHub](https://github.com/fabiomangano) · [LinkedIn](https://linkedin.com/in/fabiomangano)
