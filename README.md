@@ -6,6 +6,43 @@ MailLens combines multiple detection techniques to evaluate email legitimacy, id
 
 Originally developed as part of my **Master's thesis in Computer Science at the University of Catania**, the project explores a hybrid approach to email security through modular analysis, configurable scoring and AI-assisted classification.
 
+## Screenshots
+
+### Dashboard
+
+<img src="doc/Screenshot%202026-12-04%20130855.png" width="100%" alt="MailLens Dashboard" />
+
+### Analysis Report
+
+<img src="doc/Screenshot%202026-12-04%20131353.png" width="100%" alt="Multidimensional Analysis Report" />
+
+### Security Risk Assessment
+
+<img src="doc/Screenshot%202026-12-04%20131407.png" width="100%" alt="Security Risk Assessment" />
+
+<details>
+  <summary><b>Email Upload and Parsing</b></summary>
+
+  <img src="doc/Screenshot%202026-12-04%20131238.png" width="100%" alt="Email Upload" />
+
+  <img src="doc/Screenshot%202026-12-04%20131329.png" width="100%" alt="Email Parsing" />
+
+</details>
+
+<details>
+  <summary><b>Classification Feedback</b></summary>
+
+  <img src="doc/Screenshot%202026-12-04%20131429.png" width="100%" alt="Classification Feedback" />
+
+</details>
+
+<details>
+  <summary><b>LLM Provider Configuration</b></summary>
+
+  <img src="doc/Screenshot%202026-12-04%20131845.png" width="100%" alt="LLM Configuration" />
+
+</details>
+
 ## Overview
 
 Traditional spam detection systems rely primarily on content-based classification or predefined filtering rules.
@@ -157,6 +194,12 @@ Individual module scores provide additional visibility into the factors contribu
 The LLM module supports both remote AI providers and locally executed models.
 
 This approach provides flexibility in model selection and deployment, including the possibility of local LLM analysis through Ollama.
+
+### Human-in-the-loop Classification
+
+The application allows users to provide feedback on email classification results by labeling messages as spam or legitimate.
+
+Feedback contributes to the labeled training dataset, supporting subsequent model training and refinement.
 
 ## Technology Stack
 
